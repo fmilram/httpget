@@ -1,14 +1,29 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val name = "Kotlin"
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
+import java.net.HttpURLConnection
+import java.net.URI
 
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
+fun main() {
+    val r = httpGet("https://ieszaidinvergeles.org")
+    println(r)
+}
+
+fun httpGet(urlString: String): String {
+    val url = URI.create(urlString).toURL()
+    val connection = url.openConnection() as HttpURLConnection
+    val response: String
+
+    try {
+        connection.requestMethod = "GET"
+        connection.connectTimeout = 1000
+        connection.readTimeout = 1000
+        connection.setRequestProperty(
+            "User-Agent",
+            "Mozilla/5.0 (Android)"
+        )
+        response = connection.inputStream
+            .bufferedReader()
+            .use { it.readText() }
+    } finally {
+        connection.disconnect()
     }
+    return response
 }
